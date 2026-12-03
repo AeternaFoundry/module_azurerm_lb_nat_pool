@@ -64,6 +64,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.lb_nat_pools : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_nat_pools : (
+        contains(["All", "Tcp", "Udp"], v.protocol)
+      )
+    ])
+    error_message = "must be one of: All, Tcp, Udp"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_nat_pools : (
         length(v.frontend_ip_configuration_name) > 0
       )
     ])
@@ -77,6 +93,6 @@ EOT
     ])
     error_message = "must be between 4 and 30"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
