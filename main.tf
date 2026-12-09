@@ -12,5 +12,15 @@ resource "azurerm_lb_nat_pool" "lb_nat_pools" {
   floating_ip_enabled            = each.value.floating_ip_enabled
   idle_timeout_in_minutes        = each.value.idle_timeout_in_minutes
   tcp_reset_enabled              = each.value.tcp_reset_enabled
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

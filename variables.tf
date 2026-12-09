@@ -14,6 +14,11 @@ Optional:
     - floating_ip_enabled
     - idle_timeout_in_minutes
     - tcp_reset_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     floating_ip_enabled            = optional(bool)
     idle_timeout_in_minutes        = optional(number)
     tcp_reset_enabled              = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
